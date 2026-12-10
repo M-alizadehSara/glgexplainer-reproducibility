@@ -1,0 +1,37 @@
+family,k,seed,cls,rule,clauses,literals,multi_positive
+checkpoint,6,supplied,0,(~p1 & ~p2 & ~p3 & ~p4) | (~p1 & ~p2 & ~p3 & ~p5) | (~p1 & ~p2 & ~p4 & ~p5) | (~p2 & ~p3 & ~p4 & ~p5),4,16,0
+checkpoint,6,supplied,1,p2 | (p1 & p3) | (p1 & p4) | (p1 & p5) | (p3 & p4) | (p3 & p5) | (p4 & p5),7,13,6
+corrected,6,42,0,(~p0 & ~p2 & ~p3 & ~p4) | (~p0 & ~p2 & ~p3 & ~p5),2,8,0
+corrected,6,42,1,p2 | p3 | (p0 & p4) | (p0 & p5) | (p4 & p5) | (p0 & ~p1),6,10,3
+corrected,6,43,0,(p3 & ~p1 & ~p2 & ~p5) | (~p0 & ~p1 & ~p2 & ~p4) | (~p0 & ~p1 & ~p2 & ~p5) | (~p1 & ~p2 & ~p4 & ~p5),4,16,0
+corrected,6,43,1,p1 | p2 | (p0 & p4) | (p0 & p5) | (p4 & p5),5,8,3
+corrected,6,44,0,~p0 & ~p1 & ~p2 & ~p4,1,4,0
+corrected,6,44,1,p0 | p1 | p2 | p4,4,4,0
+corrected,6,45,0,(~p1 & ~p3 & ~p4 & ~p5) | (~p0 & ~p1 & ~p2 & ~p3 & ~p5),2,9,0
+corrected,6,45,1,p1 | p3 | p5 | (p2 & p4),4,5,1
+corrected,6,46,0,(~p2 & ~p3 & ~p4 & ~p5) | (p0 & ~p1 & ~p2 & ~p3 & ~p4) | (~p0 & ~p1 & ~p2 & ~p3 & ~p5),3,14,0
+corrected,6,46,1,p2 | p3 | p5 | (p1 & p4),4,5,1
+ablation,2,42,0,p1 & ~p0,1,2,0
+ablation,2,42,1,p0,1,1,0
+ablation,2,43,0,~p0,1,1,0
+ablation,2,43,1,p0 | ~p1,2,2,0
+ablation,2,44,0,p0 & ~p1,1,2,0
+ablation,2,44,1,p1,1,1,0
+ablation,4,42,0,False,0,0,0
+ablation,4,42,1,p0 | p2 | p3 | ~p1,4,4,0
+ablation,4,43,0,(~p0 & ~p1 & ~p3) | (~p1 & ~p2 & ~p3),2,6,0
+ablation,4,43,1,p1 | p3 | (p0 & p2),3,4,1
+ablation,4,44,0,p3 & ~p0 & ~p1 & ~p2,1,4,0
+ablation,4,44,1,p0 | p1 | p2 | ~p3,4,4,0
+ablation,6,42,0,(~p0 & ~p1 & ~p3 & ~p4) | (~p0 & ~p2 & ~p3 & ~p4 & ~p5),2,9,0
+ablation,6,42,1,p0 | p3 | (p1 & p2) | (p1 & p4) | (p2 & p4) | (p2 & p5) | (p4 & p5),7,12,5
+ablation,6,43,0,(p0 & ~p2 & ~p4 & ~p5) | (p0 & ~p3 & ~p4 & ~p5) | (~p2 & ~p3 & ~p4 & ~p5),3,12,0
+ablation,6,43,1,p3 | p4 | p5 | (p1 & p2) | (p1 & ~p0) | (p2 & ~p0),6,9,1
+ablation,6,44,0,(p4 & ~p0 & ~p1 & ~p2 & ~p5) | (p4 & ~p0 & ~p2 & ~p3 & ~p5),2,10,0
+ablation,6,44,1,p0 | p1 | p2 | p3 | p5,5,5,0
+ablation,8,42,0,(p7 & ~p0 & ~p1 & ~p2 & ~p3 & ~p4) | (p7 & ~p0 & ~p1 & ~p3 & ~p4 & ~p5) | (p7 & ~p0 & ~p1 & ~p3 & ~p4 & ~p6) | (p7 & ~p0 & ~p1 & ~p3 & ~p5 & ~p6) | (p7 & ~p0 & ~p1 & ~p4 & ~p5 & ~p6) | (p7 & ~p0 & ~p2 & ~p3 & ~p4 & ~p5) | (p7 & ~p0 & ~p2 & ~p3 & ~p4 & ~p6) | (p7 & ~p0 & ~p2 & ~p3 & ~p5 & ~p6) | (p7 & ~p0 & ~p3 & ~p4 & ~p5 & ~p6) | (~p0 & ~p1 & ~p3 & ~p4 & ~p5 & ~p6),10,60,0
+ablation,8,42,1,(p0 & p3) | (p0 & p4) | (p0 & p5) | (p0 & ~p7) | (p1 & ~p7) | (p3 & ~p7) | (p4 & ~p7) | (p5 & ~p7) | (p0 & p1 & p2) | (p0 & p1 & p6) | (p0 & p2 & p6) | (p1 & p3 & p5) | (p2 & p4 & p6) | (p3 & p4 & p5) | (p3 & p4 & p6) | (p4 & p5 & p6) | (p2 & p6 & ~p7) | (p1 & p2 & p3 & p4) | (p1 & p2 & p3 & p6) | (p1 & p2 & p4 & p5) | (p1 & p2 & p5 & p6) | (p2 & p3 & p5 & p6),22,63,17
+ablation,8,43,0,(p4 & ~p0 & ~p1 & ~p2 & ~p3 & ~p6) | (p4 & ~p0 & ~p2 & ~p3 & ~p5 & ~p6) | (p4 & ~p0 & ~p2 & ~p3 & ~p6 & ~p7) | (p4 & ~p1 & ~p2 & ~p3 & ~p5 & ~p6) | (p4 & ~p1 & ~p2 & ~p3 & ~p6 & ~p7) | (p4 & ~p2 & ~p3 & ~p5 & ~p6 & ~p7) | (~p0 & ~p1 & ~p2 & ~p3 & ~p5 & ~p6) | (~p0 & ~p1 & ~p2 & ~p3 & ~p6 & ~p7) | (~p0 & ~p2 & ~p3 & ~p5 & ~p6 & ~p7) | (p4 & ~p0 & ~p1 & ~p2 & ~p3 & ~p5 & ~p7) | (p4 & ~p0 & ~p1 & ~p3 & ~p5 & ~p6 & ~p7),11,68,0
+ablation,8,43,1,p3 | (p0 & p2) | (p0 & p6) | (p0 & p7) | (p1 & p2) | (p1 & p6) | (p2 & p5) | (p2 & p6) | (p2 & p7) | (p5 & p6) | (p6 & p7) | (p0 & ~p4) | (p1 & ~p4) | (p2 & ~p4) | (p6 & ~p4) | (p0 & p1 & p5) | (p1 & p5 & p7) | (p5 & p7 & ~p4),18,38,13
+ablation,8,44,0,~p0 & ~p1 & ~p2 & ~p3 & ~p5 & ~p6,1,6,0
+ablation,8,44,1,p0 | p1 | p2 | p3 | p5 | p6 | (~p4 & ~p7),7,8,0

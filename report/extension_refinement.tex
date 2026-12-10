@@ -1,0 +1,18 @@
+\subsection{Cross-dataset coverage and fixed-rule robustness (E6-C)}
+We extend E6 by varying the local edge-weight threshold while holding each supplied GLGExplainer checkpoint fixed. We multiply the original per-graph elbow threshold (BAMultiShapes and HIN) or manual threshold (Mutagenicity) by factors from 0.50 to 1.50, retaining the remaining preprocessing rules. A portable GIN/GATv2 evaluator reproduces the original-code test checkpoint fidelity, accuracy, and occupied-cluster mean purity on all three datasets. To avoid selecting formulas on test data, we derive exact Boolean rules from the complete truth table of each trained LEN, with no graph labels used in rule extraction. This alternative is distinct from the original heuristic rule extractor. We report conditional fidelity on retained graphs, mask coverage $C=n_{\mathrm{retained}}/n_{\mathrm{masks}}$, and coverage-adjusted fidelity $\mathrm{CAF}=C F$, i.e., the fraction of supplied masks receiving a faithful explanation. Conditional metrics are undefined when no graph is retained. This denominator refers to the supplied local explanation files, not an independently reconstructed dataset split.
+
+\begin{table}[h]\small\centering
+\caption{Checkpoint performance at the original threshold (test). All values in percent except counts.}
+\label{tab:coverage_extension}
+\begin{tabular}{lrrrr}\toprule
+Dataset & Retained/total & Fidelity & Coverage & CAF\\\midrule
+BAMultiShapes & 100/100 & 98.00 & 100.00 & 98.00\\
+Mutagenicity & 98/434 & 82.65 & 22.58 & 18.66\\
+HIN & 115/212 & 84.35 & 54.25 & 45.75\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{cross_dataset_threshold.pdf}\caption{Fixed-checkpoint threshold sensitivity across three datasets. Conditional fidelity and purity are undefined when no graph is retained.}\label{fig:coverage_extension}\end{figure*}
+
+High conditional fidelity can mask severe coverage loss (Table~\ref{tab:coverage_extension}). On Mutagenicity, the multiplier 1.25 yields 100\% fidelity on only three of 434 graphs, whereas 0.75 retains 405 graphs, reaches 52.10\% conditional fidelity and 48.62\% CAF. On HIN, the multiplier 0.50 gives 76.02\% conditional fidelity and 92.45\% coverage, increasing CAF from 45.75\% to 70.28\%. These sweeps are descriptive test sensitivity analyses, not a procedure for selecting an optimal threshold. At the original threshold, the HIN checkpoint's two mixed clusters have purities 56.25\% and 64.41\%, while a cluster consisting entirely of nurse--patient annotations has purity 100\%. This illustrates the distinction between model fidelity and annotation alignment; the annotation categories are heuristic, and the checkpoint clusters cannot establish the mechanism of the retrained purity gap. Mutagenicity's occupied prototypes contain 53 Other components and 74 NO$_2$/12 Other components, respectively. Representative subgraph and occupancy plots are provided with the code.
+

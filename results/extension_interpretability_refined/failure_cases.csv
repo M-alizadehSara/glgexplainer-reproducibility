@@ -1,0 +1,3 @@
+graph_id,mask,gt,gnn,fired,present,full_detected_motifs,retained_detected_motifs,retained_components,faithful
+592,1_592.pkl,1,1,[0],[1],House + wheel,Wheel,1,False
+350,1_350.pkl,0,1,[0],[3],Grid,Grid,1,False

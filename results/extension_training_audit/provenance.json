@@ -1,0 +1,5 @@
+{
+  "source": "E6-R saved histories and metrics",
+  "n_runs": 15,
+  "note": "Peak validation fidelity is retrospective; historical peak weights were not saved and peak test performance is unknown. Dots denote min-loss checkpoints."
+}

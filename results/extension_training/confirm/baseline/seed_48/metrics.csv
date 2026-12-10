@@ -1,0 +1,7 @@
+config,policy,seed,stage,selected_epoch,selected_val_loss,selected_val_fidelity,epochs_run,stop_reason,training_seconds,dataset,split,raw_masks,evaluated_graphs,coverage,conditional_len_fidelity,coverage_adjusted_fidelity,exact_rule_accuracy,purity,concepts_used
+baseline,loss,48,confirm,305,0.01920631341636181,0.9300000071525574,406,early_stopping,128.1577844960002,BAMultiShapes,TRAIN,800,800,1.0,0.915,0.915,0.8675,0.6337791470221374,6
+baseline,loss,48,confirm,305,0.01920631341636181,0.9300000071525574,406,early_stopping,128.1577844960002,BAMultiShapes,VAL,100,100,1.0,0.93,0.93,0.87,0.6942307692307692,5
+baseline,loss,48,confirm,305,0.01920631341636181,0.9300000071525574,406,early_stopping,128.1577844960002,BAMultiShapes,TEST,100,100,1.0,0.87,0.87,0.86,0.704005358223144,5
+baseline,fidelity,48,confirm,305,0.01920631341636181,0.9300000071525574,406,early_stopping,128.1577844960002,BAMultiShapes,TRAIN,800,800,1.0,0.915,0.915,0.8675,0.6337791470221374,6
+baseline,fidelity,48,confirm,305,0.01920631341636181,0.9300000071525574,406,early_stopping,128.1577844960002,BAMultiShapes,VAL,100,100,1.0,0.93,0.93,0.87,0.6942307692307692,5
+baseline,fidelity,48,confirm,305,0.01920631341636181,0.9300000071525574,406,early_stopping,128.1577844960002,BAMultiShapes,TEST,100,100,1.0,0.87,0.87,0.86,0.704005358223144,5

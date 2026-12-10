@@ -1,0 +1,246 @@
+\documentclass{gdl}
+\hypersetup{hidelinks}
+\def\projectid{GLGExplainer}
+\begin{document}
+\title{Reproducing GLGExplainer: Fidelity, Concept Purity and Explanation Coverage Across Datasets}
+\author{Sara Mashadi Alizadeh (\texttt{mashhs@usi.ch})\\
+Qi An (\texttt{qi.an@usi.ch})\\
+Raphael Brunold (\texttt{raphael.brunold@usi.ch})}
+\begin{abstract}
+We reproduce GLGExplainer, a global graph neural network (GNN) explanation method that combines learned graphical concepts into logical rules. Using the supplied PGExplainer masks and checkpoints, our portable implementation recovers the original BAMultiShapes training fidelity (97.75\%) and prototype assignments, and test fidelity reaches 98\%. Replacing historical constant node features with zero reduces test fidelity to 49\%. We extend the evaluation to Mutagenicity and the Hospital Interaction Network (HIN), reproduce checkpoint metrics using the original code, and compare original-budget retraining with a separate protocol that corrects random-seed handling, batch coverage and best-checkpoint restoration. Corrected five-seed mean fidelity is 90.4\%, 80.4\% and 85.7\%, respectively, while HIN concept purity remains substantially below the published selected-run value (60.2\% versus 78\%). Across datasets, restrictive mask thresholds can inflate conditional fidelity by excluding graphs: Mutagenicity attains 100\% fidelity on only three of 434 test masks. An exploratory local-explainer comparison illustrates a possible disconnect between fidelity and compositionality. Validation-selected training changes reduce time by 16.5\% but do not improve test fidelity on five new seeds. A final interpretability audit reveals missing local motif evidence, redundant prototype semantics and instability of component partitions across runs. Selecting the mask threshold on validation CAF instead of fidelity raises the share of faithfully explained Mutagenicity graphs from 18\% to 54\%, and HIN reaches the published purity only when the number of prototypes is also selected on validation ($K=8$), not with the original $K=4$ over 20 seeds. We conclude that fidelity should be evaluated alongside coverage, annotation alignment, rule generalization and training stability.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Graph neural networks aggregate information from neighboring nodes to make predictions. Their decision rules can nevertheless be difficult to inspect, particularly when several substructures jointly determine a graph label. Local explanation methods identify relevant nodes or edges for individual predictions, but a collection of local explanations does not directly reveal how the model combines recurring structures across inputs.
+
+GLGExplainer, proposed by Azzolin et al.\ \cite{azzolin}, addresses this problem by learning graphical concepts from local explanations and representing the predictions of a fixed GNN as Boolean combinations of these concepts. Unlike explanations that summarize a class with a single graph prototype, this framework can represent relationships among several motifs. Its synthetic benchmark BAMultiShapes provides known motifs against which to assess learned concepts, while two real-world datasets test the applicability of the method beyond synthetic graphs.
+
+Our study separates checkpoint reproducibility from training reproducibility and asks whether global explanation fidelity reliably captures explanation quality. We first recover the supplied checkpoint and isolate preprocessing and threshold sensitivity (E1--E3). We then investigate initialization and prototype count (E4--E5). We reproduce all three benchmarks with the original code (E6), extend the analysis to cross-dataset coverage and concept composition (E6-C), and introduce a corrected training and held-out rule protocol (E6-R). We examine an alternative local explainer (E7), training convergence and validation-only model selection (E8), and semantic rule interpretation, failure cases and stability (E9/E9-R). The experiments distinguish recovery of the original protocol from methodological changes, preserving the original results for comparison.
+
+Our main finding is that high agreement with a GNN need not imply broad explanation coverage or semantically coherent concepts. We reproduce the checkpoint metrics across datasets and obtain close fidelity on the real-world datasets after retraining, yet concept purity is less stable. Coverage-adjusted fidelity makes the consequences of excluded graphs explicit. These findings qualify, rather than negate, the original method's utility as a diagnostic tool.
+\section{Related work}
+GNNExplainer \cite{ying} optimizes a mask to identify relevant subgraphs and features for individual predictions. PGExplainer \cite{luo} learns a parameterized explanation generator instead of optimizing each mask separately. Both methods provide local explanations; GLGExplainer uses their outputs as input, so global concept learning depends on the subgraphs obtained from the local explainer.
+
+The Graph Isomorphism Network (GIN) \cite{xu} uses sum aggregation to encode graph structure. GLGExplainer embeds local explanation components and learns a prototype vocabulary. The resulting graph-level concept vector is a bottleneck between the local explanations and the global classifier. For HIN, the supplied configuration instead uses a graph attention backbone. Entropy-based Logic Explained Networks (E-LEN) \cite{barbiero} derive symbolic rules over concepts. GLGExplainer combines this approach with learned, rather than predefined, graphical concepts. A faithful classifier over concept indices is not necessarily interpretable unless those indices have consistent structural meaning.
+\section{Methodology}
+\subsection{From local explanations to concepts}
+Let $f(G)$ denote the label predicted by a fixed GNN and $A_G$ the weighted mask generated by a local explainer. The original preprocessing thresholds $A_G$ and decomposes the resulting graph into connected components. The readers apply dataset-specific filtering and discard unsuitable components; a graph without any retained component is excluded from the standard evaluation. BAMultiShapes and HIN use a per-graph elbow threshold; Mutagenicity uses a fixed cut of 0.37731856. For our sensitivity experiments, we multiply the original threshold by a scalar $s$, leaving the remaining filtering rules unchanged.
+
+In BAMultiShapes, each component has constant five-dimensional node features of 0.1 per entry. PyG 2.0.3 \texttt{NormalizeFeatures} divides each row by its sum clamped to at least 1 \cite{pyg}. The original row therefore stays at 0.1 because its sum is 0.5. Unit-sum normalization yields 0.2; subtracting the minimum before division yields zero for constant input. We test both perturbations with the checkpoint frozen.
+
+The embedder $h$ maps a local component $S_j$ to an embedding $z_j$. For BAMultiShapes the GIN update (with $\epsilon=0$) is of the form
+\begin{equation}
+ h_v^{(l+1)}=\sigma\left(W_l\left[h_v^{(l)}+\sum_{u\in\mathcal N(v)}h_u^{(l)}\right]+b_l\right).
+\end{equation}
+Mean, sum and maximum pooling are concatenated and projected to a ten-dimensional embedding. With $K$ trainable prototype vectors $p_i$, the similarity is
+\begin{equation}
+ s_{ji}=\log\frac{\lVert z_j-p_i\rVert^2+1}{\lVert z_j-p_i\rVert^2+10^{-6}}.
+\end{equation}
+Hard assignment chooses the prototype of maximum similarity. A graph's binary concept vector $c_G$ indicates whether each prototype occurs in its retained components; elementwise maximum over component assignments implements this aggregation. Multiplicity is therefore not represented. The E-LEN maps $c_G$ to class logits. A straight-through assignment allows gradients through soft assignments during training.
+
+\subsection{Learning objective}
+The portable BAMultiShapes trainer uses the focal classification loss and two prototype distance penalties, following the original configuration:
+\begin{align}
+\mathcal L&=0.5\mathcal L_{\rm focal}+\lambda_1 R_1+\lambda_2 R_2,\\
+R_1&=K^{-1}\sum_i\min_j\lVert p_i-z_j\rVert^2,\\
+R_2&=n^{-1}\sum_j\min_i\lVert p_i-z_j\rVert^2.
+\end{align}
+$R_1$ encourages proximity of each prototype to some example and $R_2$ encourages each example to be close to a prototype. We use $\lambda_1=0.09$, $\lambda_2=0.00099$ and focal exponent 2. The portable trainer approximates the original training procedure; E6 and E6-R instead use the upstream model, loss and optimization implementation.
+
+\subsection{Evaluation metrics and symbolic rules}
+Fidelity measures agreement with $f(G)$, while accuracy compares a rule's prediction with the true label. For strict two-class E-LEN evaluation, we threshold each logit at zero and require the resulting binary vector to match the one-hot target, so invalid multi-label or empty outputs are incorrect. Purity measures structural coherence: for an occupied prototype cluster $C_i$,
+\begin{equation}
+ Q_i=\frac{\max_a\#\{S\in C_i:\operatorname{label}(S)=a\}}{|C_i|}.
+\end{equation}
+We average $Q_i$ over occupied clusters without weighting by cluster size. Empty clusters are not assigned a purity. The original paper reports purity for a validation-selected run, with variation across clusters; our retraining tables report mean and sample standard deviation across seeds. These are different summaries.
+
+Let $N$ be the number of supplied masks for a split, $M$ the number of graphs actually evaluated, and $A$ the number faithfully explained. We report
+\begin{equation}
+ F=A/M,\quad C=M/N,\quad \mathrm{CAF}=F\,C=A/N.
+\end{equation}
+We call $F$ conditional fidelity, $C$ evaluated coverage, and CAF coverage-adjusted fidelity. If $M=0$, conditional fidelity and purity are undefined while CAF is zero. CAF measures delivery of a faithful explanation across supplied masks; it does not assert that excluded graphs were misclassified. Retained-mask coverage may differ from evaluated coverage if a loader drops a batch. We explicitly distinguish them for historical runs.
+
+For E1--E5 and E6-C, we enumerate the $2^K$ Boolean concept vectors and simplify the positive truth-table rows for each class into disjunctive normal form (DNF). These exact rules represent the fixed classifier's thresholded outputs by construction, including unseen concept combinations. They do not use test labels, but their agreement with E-LEN is not independent evidence of generalization. E6 uses the original entropy-based extraction on each split, including test. E6-R additionally extracts and selects heuristic rules using training and validation data only, freezes them, and evaluates them on test; exact truth-table rules serve as a separate regression check.
+\section{Implementation}
+\subsection{Datasets and configurations}
+We use the original authors' PGExplainer masks, checkpoints, dataset readers and original splits \cite{azzolin,upstream}. BAMultiShapes contains houses, grids and wheels in Barab\'asi--Albert graphs, with labels determined by combinations of motifs. Mutagenicity uses molecular graphs and NO$_2$/Other annotations; HIN uses hospital-contact ego graphs with doctor/nurse prediction and heuristic interaction annotations. The last two annotation schemes are not exhaustive ground truth for explanation semantics. We derive GNN targets from stored predictions and true labels from the original class directories. Table~\ref{tab:inputs} distinguishes raw mask counts from retained test graphs.
+\begin{table}[h]\small\centering
+\caption{Supplied masks and default-threshold test retention. $K$ is the configured prototype count.}
+\label{tab:inputs}
+\begin{tabular}{lrrrrr}\toprule
+Dataset & Train & Val & Test & Kept & $K$\\\midrule
+BAMultiShapes & 800 & 100 & 100 & 100 & 6\\
+Mutagenicity & 3469 & 434 & 434 & 98 & 2\\
+HIN & 1408 & 140 & 212 & 115 & 4\\\bottomrule
+\end{tabular}
+\end{table}
+
+The portable BAMultiShapes configuration uses two GIN layers of width 20, dropout 0.1, a ten-dimensional embedding, embedder/prototype learning rate 0.001 and LEN learning rate 0.0005. The original HIN configuration uses five attention layers. All dataset-specific hyperparameters are read from the supplied JSON configurations rather than tuned on test. For E6 and E6-R, the original epoch limits are 2000 for BAMultiShapes and 500 for Mutagenicity/HIN, with early-stopping patience 100; the upstream loop runs up to limit minus one.
+\subsection{Experimental protocol}
+\begin{table}[h]\small\centering
+\caption{Experiments and independent runs. Checkpoint sweeps do not train new models.}
+\label{tab:protocol}
+\begin{tabular}{lp{0.70\columnwidth}}\toprule
+ID & Protocol\\\midrule
+E1 & Portable checkpoint, original BAMultiShapes splits.\\
+E2 & Frozen weights, feature values 0, 0.1, 0.2.\\
+E3 & Frozen weights, threshold scales 0.75--1.50.\\
+E4 & 5 seeds, 150 epochs, 6 prototypes.\\
+E5 & 3 seeds per $K\in\{2,4,6,8\}$, 100 epochs.\\
+E6 & Original-code checkpoint + 5 seeds per dataset.\\
+E6-C & 7 threshold settings per dataset, fixed checkpoint.\\
+E6-R & Corrected training, 5 seeds per dataset.\\
+E7 & Exploratory local-explainer comparison, 5 seeds per successful condition.\\
+E8 & 12 screening + 10 confirmation trajectories; two selection policies.\\
+E9/R & 16 threshold settings, failure cases, 18 saved model replays.\\\bottomrule
+\end{tabular}
+\end{table}
+The portable implementation maps the original state dictionary to standard PyTorch operations. E4--E5 select the best epoch by validation fidelity (earliest tie). E6 uses original code with compatibility patches for PyG, NumPy, NetworkX and scatter operations. We enable checkpoint logging to allow early-stopping restoration. Static inspection reveals that the upstream loop does not restore best weights when reaching the epoch cap and that loader construction resets the global random seed, affecting subsequent prototype initialization. The grouped sampler can also omit a singleton final batch.
+
+E6-R constructs loaders before setting seeds, uses an independent seed-dependent grouped sampler that retains all groups, explicitly saves and restores the minimum validation-loss checkpoint for every stop condition, and omits periodic formula inspection. Evaluation covers all retained graph IDs. These changes define a distinct protocol, not a one-variable ablation or a recovery of the exact historical weights. We keep E6 and E6-R results separate. E4, E6 and E6-R use seeds 42--46; E5 uses 42--44. E8 screens on seeds 42--44 and confirms on 47--51, without choosing on test results. E9-R reuses E5 and E6-R weights; it introduces no new training.
+\subsection{Computational requirements and artifacts}
+E1--E5 were run on Colab CPU with two threads (Python 3.13.18, PyTorch 2.14.1+cpu, NumPy 2.3.5). The checkpoint suite, E4 and E5 took 23.44, 130.85 and 194.40 wall-clock seconds, respectively, including preparation/evaluation. Peak process RSS was 314,384, 377,560 and 368,348 KiB, respectively. An earlier CPU execution used Python 3.13.5 and PyTorch 2.10.0; both result sets are retained.
+
+E6 used Colab CPU, PyG 2.8.1 and torch-explain 1.5.1, with 1609.7 seconds logged for the three-dataset suite. E6-R used two CPU threads, Python 3.13.16, PyTorch 2.14.1+cu130 (CUDA-capable build but the code explicitly uses CPU), PyG 2.8.1 and torch-explain 1.5.1. The sum of per-seed elapsed times is 1288.2 seconds, including training/evaluation and artifact generation. Complete aggregate wall time and peak memory were not logged for E6-R. E6-C was executed separately for each dataset; its saved timing covers only the final BAMultiShapes command, not the complete sweep. E7 was run in one local environment; the logged GNNExplainer time is about 0.4 seconds per graph (not the whole E7 runtime). We do not infer unrecorded resource usage or GPU hours. E8 recorded approximately 40 minutes of cumulative CPU training time for 22 trajectories, excluding setup. E9-R replays the supplied checkpoint plus 17 existing models on CPU, not retraining. The repository includes source code, execution notebooks, raw metrics, configurations, checkpoints, histories, rules and figures.
+
+\noindent Code and notebooks: \url{https://github.com/M-alizadehSara/glgexplainer-reproducibility} (public repository).
+\section{Results}
+\subsection{Checkpoint reproduction and feature sensitivity (E1--E2)}
+\begin{table}[h]\small\centering
+\caption{BAMultiShapes checkpoint at historical features.}
+\label{tab:base}
+\begin{tabular}{lrrrr}\toprule
+Split & Graphs & Fidelity & Accuracy & Purity\\\midrule
+Train & 800 & .9775 & .9425 & .8752\\
+Val & 100 & .9800 & .9600 & .8968\\
+Test & 100 & .9800 & .9900 & .8786\\\bottomrule
+\end{tabular}
+\end{table}
+The checkpoint produces exactly 970 training components and the saved notebook's assignment counts $(269,161,275,105,103,57)$, with matching training fidelity and purity. This provides a stronger regression check than fidelity alone. Test fidelity of 98\% and accuracy of 99\% are consistent with the paper's five-seed means of $96\pm3$\% for both metrics (Table 2 in \cite{azzolin}). The checkpoint is not an independent training reproduction.
+\begin{figure}[h]\centering\includegraphics[width=.95\columnwidth]{features.pdf}\caption{E2: fixed checkpoint, alternative constant node features.}\label{fig:features}\end{figure}
+At feature value 0.0, all 120 test components are assigned to one prototype and fidelity falls to 49\%; at 0.2 only three prototypes are occupied and fidelity falls to 39\% (Fig.~\ref{fig:features}). At zero input, the first GIN layer cannot distinguish neighborhoods through sums of the initial features, although biases and later pooling can retain some structural information. These results diagnose a mismatch with the checkpoint's training preprocessing; they do not show that zero features necessarily fail after retraining.
+\subsection{Mask-threshold sensitivity (E3)}
+\begin{table}[h]\small\centering
+\caption{BAMultiShapes threshold sensitivity, fixed checkpoint.}
+\label{tab:threshold}
+\begin{tabular}{rrrrr}\toprule
+Scale & Coverage & Fidelity & Purity & CAF\\\midrule
+.75 & 1.00 & .99 & .6214 & .99\\
+1.00 & 1.00 & .98 & .8786 & .98\\
+1.25 & .46 & 1.00 & .6841 & .46\\
+1.50 & .19 & 1.00 & .8333 & .19\\\bottomrule
+\end{tabular}
+\end{table}
+At the most restrictive setting, all 19 remaining graphs agree with the GNN but 81 graphs receive no evaluated explanation (Table~\ref{tab:threshold}). A permissive threshold of 0.75 preserves all graphs, yet purity falls to 62.14\%. Thresholding changes the components reaching the classifier, not its Boolean rules. The positive-class exact DNF at the default setting is
+\begin{equation*}
+\begin{split}
+ p_2\lor &(p_1\land p_3)\lor(p_1\land p_4)\lor(p_1\land p_5)\\
+ &\lor(p_3\land p_4)\lor(p_3\land p_5)\lor(p_4\land p_5).
+\end{split}
+\end{equation*}
+The original notebook associates the concepts with BA, wheel, mixed motifs, grid, house and grid, respectively. Two grid-like prototypes illustrate that the concept vocabulary need not match human motif categories one-to-one. Exact symbolic fidelity does not establish the causal validity of an individual clause on arbitrary graphs.
+\subsection{Independent retraining and prototype count (E4--E5)}
+\begin{table}[h]\small\centering
+\caption{E4: independent portable training, 150 epochs maximum.}
+\label{tab:retrain}
+\begin{tabular}{lrrrr}\toprule
+Seed & Best epoch & Fidelity & Accuracy & Purity\\\midrule
+42 & 113 & .98 & .99 & .7763\\
+43 & 149 & .82 & .81 & .6547\\
+44 & 53 & .86 & .85 & .7504\\
+45 & 105 & .85 & .84 & .7247\\
+46 & 80 & .90 & .89 & .6083\\\midrule
+Mean & -- & .882 & .876 & .7029\\
+SD & -- & .0618 & .0699 & .0696\\\bottomrule
+\end{tabular}
+\end{table}
+One seed recovers checkpoint fidelity, but the average (88.2\%) is lower than the published 96\%. This is a partial training reproduction using a different trainer and shorter budget. Across two environments, checkpoint metrics and formulas are identical, while earlier five-seed means were 90.20\% fidelity, 89.60\% accuracy and 73.34\% purity. Seed 45 fidelity fell from 95\% to 85\% in Colab. We did not isolate software, hardware and numerical effects, so the cause remains unknown.
+\begin{table}[h]\small\centering
+\caption{E5: matched-budget ablation (100 epochs, 3 seeds); mean $\pm$ sample SD.}
+\label{tab:ablation}
+\begin{tabular}{rrrr}\toprule
+$K$ & Fidelity & Accuracy & Purity\\\midrule
+2 & $.773\pm.085$ & $.763\pm.085$ & $.474\pm.084$\\
+4 & $.703\pm.172$ & $.700\pm.176$ & $.411\pm.035$\\
+6 & $.837\pm.107$ & $.830\pm.111$ & $.706\pm.080$\\
+8 & $.883\pm.064$ & $.873\pm.064$ & $.727\pm.096$\\\bottomrule
+\end{tabular}
+\end{table}
+Eight prototypes achieve the highest observed mean fidelity and purity in the matched-budget ablation (Table~\ref{tab:ablation}). Performance is not monotonic and four prototypes have especially high variability. A larger vocabulary may provide greater structural resolution but also increases rule complexity. Earlier execution yielded the same four mean fidelities, while eight-prototype purity changed from 75.88\% to 72.75\%. With three seeds and short budgets, this is a descriptive test comparison, not evidence for an optimal $K$. The paper's prototype ablation reports validation results under a different protocol.
+\subsection{Cross-dataset reproduction and corrected training (E6, E6-R)}
+\begin{table*}[t]\small\centering
+\caption{Test comparison across all datasets. Retrained metrics are mean $\pm$ sample SD across seeds 42--46. Paper values are from Table 2 of \cite{azzolin}; its purity is for a validation-selected run (not a seed mean). All accuracies are rule-based; E6 uses split-specific extraction, E6-R uses fixed exact rules. Values are proportions.}
+\label{tab:datasets}
+\begin{tabular}{llrrr}\toprule
+Dataset & Protocol & Conditional fidelity & Accuracy & Concept purity\\\midrule
+BAMultiShapes & Paper & $.96\pm.03$ & $.96\pm.03$ & .87\\
+ & Checkpoint & .980 & .990 & .879\\
+ & E6 & $.934\pm.037$ & $.936\pm.040$ & $.727\pm.058$\\
+ & E6-R & $.904\pm.036$ & $.906\pm.038$ & $.721\pm.056$\\\midrule
+Mutagenicity & Paper & $.81\pm.01$ & $.79\pm.01$ & 1.00\\
+ & Checkpoint & .827 & .806 & .930\\
+ & E6 & $.814\pm.011$ & $.794\pm.011$ & $.983\pm.013$\\
+ & E6-R & $.804\pm.013$ & $.784\pm.013$ & $.975\pm.025$\\\midrule
+HIN & Paper & $.85\pm.02$ & $.85\pm.02$ & .78\\
+ & Checkpoint & .843 & .843 & .779\\
+ & E6 & $.857\pm.029$ & $.843\pm.021$ & $.603\pm.056$\\
+ & E6-R & $.857\pm.012$ & $.850\pm.013$ & $.602\pm.047$\\\bottomrule
+\end{tabular}
+\end{table*}
+Original-code checkpoint metrics agree with the portable audit for all three datasets, including HIN's attention architecture. E6 retrained mean fidelity is within three percentage points of the paper across all datasets, while E6-R reaches similar real-world fidelity but lower BAMultiShapes fidelity (Table~\ref{tab:datasets}). E6 original-code training also shows environment-dependent per-seed differences of up to seven percentage points, despite identical checkpoint evaluations. The full-budget E6 result on BAMultiShapes exceeds E4's 150-epoch result, but training budget and implementation both change; their effects cannot be separated.
+
+The HIN purity discrepancy persists under both training protocols: E6 mean 60.33\%, E6-R mean 60.19\%, compared with checkpoint purity 77.89\%. For a closer comparison to the published convention, E6's highest-validation-fidelity HIN run (seed 44) reaches 60.89\% test purity, and E6-R's highest-validation-fidelity run (also seed 44) reaches 61.21\%. E6-R seed 46, selected instead by minimum observed validation loss across seeds, has 53.26\% purity. Thus the gap is not simply due to comparing a selected run with a seed mean. Mutagenicity purity, by contrast, remains close to the published value. BAMultiShapes does not recover the original checkpoint's purity after retraining.
+
+All 15 corrected runs have saved weights and histories, and the selected epochs match the recorded minimum validation loss. HIN seeds 43 and 46 reach epoch 499 and restore epochs 483 and 491, respectively, demonstrating the intended epoch-cap behavior. Training/validation-extracted rules achieve the same aggregate test fidelity and accuracy as the fixed E-LEN/exact-rule scores for each run. This is an out-of-sample rule evaluation on retained graphs, not evidence of perfect rule agreement on every possible input. The similar HIN gap after multiple protocol corrections does not identify a single cause for lower purity.
+\subsection{Cross-dataset coverage and concept audit (E6-C)}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{cross_dataset_threshold.pdf}\caption{E6-C: conditional fidelity, evaluated coverage, coverage-adjusted fidelity and concept purity for frozen checkpoints. All 21 test conditions use the same model weights within each dataset. Undefined conditional metrics at zero coverage are left missing.}\label{fig:cross_threshold}\end{figure*}
+\begin{table}[h]\small\centering
+\caption{Default-threshold test coverage and CAF. Checkpoint CAF is independently evaluated; E6-R CAF is the mean over five runs.}
+\label{tab:coverage}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}\toprule
+Dataset & Kept & Cov. & CAF (ckpt) & CAF (R)\\\midrule
+BAMultiShapes & 100/100 & 1.000 & .980 & .904\\
+Mutagenicity & 98/434 & .226 & .187 & .182\\
+HIN & 115/212 & .542 & .458 & .465\\\bottomrule
+\end{tabular}
+\end{table}
+The default preprocessing retains only 22.58\% of Mutagenicity and 54.25\% of HIN test masks (Table~\ref{tab:coverage}). The retained counts agree with the independently evaluated graph counts in E6-C and E6-R. E6's historical coverage estimate is derived from saved configuration counts and mask totals, not verified per-run evaluated counts. This distinction is important for the original sampler.
+
+Figure~\ref{fig:cross_threshold} shows the 21-condition checkpoint audit. At multiplier 1.25, Mutagenicity attains 100\% conditional fidelity on just 3 of 434 masks (CAF 0.69\%); at 1.50 no graph is retained. At 0.75 it retains 405 masks and fidelity drops to 52.10\%, but CAF increases to 48.62\%. Retention is not monotone at the lowest thresholds because additional component filtering also changes. On HIN, multiplier 0.50 yields 76.02\% fidelity, 92.45\% coverage and 70.28\% CAF, versus 84.35\%, 54.25\% and 45.75\% at the default. These are test-set sensitivity analyses, not a threshold selection procedure. An operational threshold would require a validation-set objective and a new held-out evaluation.
+\begin{figure}[h]\centering\includegraphics[width=\columnwidth]{hin_clusters_comparison.pdf}\caption{HIN annotation distributions in occupied test prototypes for the supplied checkpoint and corrected seed 44 (highest validation fidelity). Prototype indices are local to each model.}\label{fig:hin_clusters}\end{figure}
+The HIN checkpoint includes mixed clusters (purities 56.25\% and 64.41\%), as well as a pure nurse--patient cluster. In corrected seed 44, the analogous annotation categories are distributed across four occupied clusters: one includes 10 patient and 14 nurse--patient components (plus one Other), yielding purity 56\%. This is a concrete example of annotation mixing rather than evidence of a causal mechanism. Prototype indices are permutation-dependent across seeds; the categories are heuristic and may penalize semantically similar interactions. In Mutagenicity, the checkpoint's two occupied clusters contain 53 Other components and 74 NO$_2$/12 Other components, respectively. Figure~\ref{fig:hin_reps} illustrates the nearest assigned components for seed 44. Complete occupancy tables and other representatives are in the repository.
+\begin{figure}[!ht]\centering\includegraphics[width=.80\columnwidth]{hin_representatives.png}\caption{HIN corrected seed 44: nearest assigned test component for each prototype. The title gives the representative annotation and cluster occupancy, not a guarantee of cluster purity. M = doctor, N = nurse, A = administrator, P = patient; EGO denotes the masked central node.}\label{fig:hin_reps}\end{figure}
+\subsection{Exploratory alternative local explainers (E7)}
+\begin{table}[h]\small\centering
+\caption{E7 on BAMultiShapes (local execution, five seeds). Precision@10 is motif-edge precision; AND clauses count clauses requiring at least two positive concepts. Different GNNs are explained.}
+\label{tab:explainers}
+\begin{tabular}{lrrr}\toprule
+Explainer & Prec.@10 & Fidelity & AND clauses\\\midrule
+PGExplainer & .64 & $.92\pm.02$ & 11/41\\
+GNNExplainer & .33 & $.98\pm.01$ & 0/28\\\bottomrule
+\end{tabular}
+\end{table}
+The authors' BAMultiShapes GNN weights are unavailable in the supplied repository. We retrained a GNN from the original PGExplainer model architecture, obtaining 98\% agreement with the stored original test predictions. GNNExplainer masks were optimized for 200 steps per graph. The attempt to train PyG's PGExplainer on our GNN collapsed to constant masks, so the reference remains the supplied PGExplainer masks explaining the original GNN. Precision@10 measures the fraction of the ten highest-weighted edges lying on a motif cycle (random baseline 0.24). GNNExplainer yields lower motif precision, but higher global fidelity in the observed comparison (Table~\ref{tab:explainers}); its mean accuracy and purity are 99\% and 73\%, versus 91\% and 70\% for the reference. GNNExplainer produces one retained connected subgraph per graph, often merging motifs, and the extracted formulas contain no multi-positive-concept clauses. This is consistent with a less compositional concept representation despite high fidelity. However, different GNNs, their learned decision functions, and the split-specific rule extraction confound the comparison. We cannot causally attribute the differences to explainer choice. A controlled same-GNN comparison remains future work.
+\input{extension_training.tex}
+\input{extension_interpretability_refined.tex}
+\input{extension_e10.tex}
+\section{Discussion and conclusion}
+We distinguish three aspects of successful reproduction: recovering a supplied checkpoint, reproducing training estimates, and reproducing meaningful concepts. Checkpoint agreement is strong across the portable and original implementations. Original-budget training recovers similar fidelity on Mutagenicity and HIN, but HIN and BAMultiShapes purity remain less stable. Corrected training confirms that the HIN discrepancy persists under a protocol with explicit checkpoint restoration, seed handling, complete evaluation and held-out rule extraction. The analysis does not isolate which training choices affect purity or whether the annotations exhaust the structures learned by the GNN.
+
+The cross-dataset mask audit highlights an important limitation of conditional metrics. A perfectly faithful explainer on a very small subset may be uninformative for many users of a classifier. Reporting coverage and CAF alongside fidelity helps distinguish agreement from the ability to produce an explanation. CAF is not a replacement for purity or semantic evaluation: a high-coverage, high-fidelity system may still learn structurally incoherent concepts. The E7 observation further motivates assessing compositionality and local explanation quality. E8 shows that validation-only screening gains need not transfer to new seeds, while E9 links the quantitative coverage effect to missing motif evidence and demonstrates that rule agreement can coexist with different partitions of local components.
+
+Our experiments use the supplied masks and fixed original splits; they do not independently reproduce the original GNN and PGExplainer on all datasets. E10 selects thresholds and the HIN prototype count on validation, but thresholds are tuned after training and the prototype study uses five seeds. The original and corrected training protocols differ jointly in several aspects. HIN annotations are heuristic, and the alternative-explainer comparison is not controlled. Future work should tune thresholds jointly with concept learning, compare explainers for the same GNN, and extend the prototype alignment audit to more seeds and datasets. E9-R pairs are dependent and compare uniform Boolean inputs, including combinations absent from the observed graphs. In summary, GLGExplainer is reproducible at checkpoint level and remains useful for global diagnosis, but fidelity alone is an insufficient measure of explanation quality.
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{azzolin} S. Azzolin, A. Longa, P. Barbiero, P. Li\`o, and A. Passerini. Global Explainability of GNNs via Logic Combination of Learned Concepts. \emph{ICLR}, 2023. \url{https://arxiv.org/abs/2210.07147}.
+\bibitem{ying} R. Ying, D. Bourgeois, J. You, M. Zitnik, and J. Leskovec. GNNExplainer: Generating Explanations for Graph Neural Networks. \emph{NeurIPS}, 2019.
+\bibitem{luo} D. Luo, W. Cheng, D. Xu, W. Yu, B. Zong, H. Chen, and X. Zhang. Parameterized Explainer for Graph Neural Network. \emph{NeurIPS}, 2020.
+\bibitem{xu} K. Xu, W. Hu, J. Leskovec, and S. Jegelka. How Powerful Are Graph Neural Networks? \emph{ICLR}, 2019.
+\bibitem{barbiero} P. Barbiero, G. Ciravegna, F. Giannini, P. Li\`o, M. Gori, and S. Melacci. Entropy-based Logic Explanations of Neural Networks. \emph{AAAI}, 2022.
+\bibitem{pyg} PyTorch Geometric contributors. NormalizeFeatures, version 2.0.3 source code. \url{https://github.com/pyg-team/pytorch_geometric/blob/2.0.3/torch_geometric/transforms/normalize_features.py}.
+\bibitem{upstream} S. Azzolin et al. GLGExplainer: official implementation, configurations and supplied artifacts. \url{https://github.com/steveazzolin/gnn_logic_global_expl}.
+\bibitem{kuhn} H. W. Kuhn. The Hungarian method for the assignment problem. \emph{Naval Research Logistics Quarterly}, 2:83--97, 1955. \url{https://doi.org/10.1002/nav.3800020109}.
+\bibitem{hubert} L. Hubert and P. Arabie. Comparing partitions. \emph{Journal of Classification}, 2:193--218, 1985. \url{https://doi.org/10.1007/BF01908075}.
+\end{thebibliography}
+\end{document}

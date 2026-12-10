@@ -1,0 +1,11 @@
+{
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.3.5",
+  "networkx": "3.6.1",
+  "threads": 2,
+  "elapsed_seconds": 130.8547148560001,
+  "peak_rss_raw": 377560,
+  "peak_rss_unit": "bytes on macOS; KiB on Linux"
+}

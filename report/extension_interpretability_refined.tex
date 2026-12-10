@@ -1,0 +1,23 @@
+\subsection{Concept interpretation and stability (E9, E9-R)}
+Raphael's checkpoint analysis finds 120 test components: $P_0$ contains 33 components with no detected complete motif and three houses; $P_1$ contains 18 wheels; $P_2$ contains 31 two-motif components (9 house--grid, 11 house--wheel, 11 wheel--grid); $P_3$ and $P_5$ contain 17 and four grids, respectively; $P_4$ contains 14 houses. Representative drawings and complete cluster counts are archived. The exact class-1 rule fires if $P_2$ is present or at least two of $P_1,P_3,P_4,P_5$ are present. Class 0 is its complement. The $P_3\land P_5$ clause can count two grid concepts as distinct evidence, although none of the 100 test graphs activates both. This is an off-support semantic inconsistency, not an observed test error. The exact rules agree with the frozen LEN by construction.
+
+The fine threshold sweep (16 multipliers from 0.75 to 1.50) refines E3: raising the multiplier from 1.00 to 1.05 reduces coverage from 100\% to 46\% and CAF from 98\% to 46\%, despite increasing conditional fidelity to 100\%. Tracing the two default-threshold disagreements to the original saved graphs verifies that graph 592 contains a house and wheel but retains only the wheel ($P_1$); the original classifier and true label are 1 while the explainer predicts 0. Graph 350 contains a grid ($P_3$) with true label 0 and GNN prediction 1; the explainer correctly predicts the dataset label but disagrees with the GNN. Figure~\ref{fig:e9fail} illustrates local evidence loss and an underlying classifier error as distinct mechanisms. The full-graph labels and mask support were checked for all 100 test IDs; motif detection uses induced subgraph matching.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.98\columnwidth,height=.30\textheight,keepaspectratio]{e9_failure_cases.png}\caption{Full graphs and retained local explanations for the two default-threshold fidelity disagreements. Red edges in the full graphs are retained.}\label{fig:e9fail}\end{figure}
+
+We further replay the 12 E5 ablation checkpoints recovered from Colab and the five corrected E6-R BAMultiShapes checkpoints. All replayed test fidelities and purities match saved metrics. Prototype numbering is arbitrary across runs, so for equal $K$ we align pairs of models by maximum overlap of assignments on the 970 training components (maximum-weight assignment; see \cite{kuhn}). We compute adjusted Rand index (ARI) \cite{hubert} on the 120 test components, strict binary-output agreement on the 100 test graphs, and agreement over the $2^K$ Boolean inputs after alignment. ARI is permutation invariant. The latter measure includes unobserved patterns and is not semantic equivalence. Table~\ref{tab:e9} reports descriptive pairwise means; pairs share trained models and are not independent.
+\begin{table}[h]\small\centering
+\caption{E9-R stability across seeds and mean exact class-1 DNF clause count. Each E5 row uses three model pairs; E6-R uses ten.}
+\label{tab:e9}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}\toprule
+Protocol & $K$ & ARI & Output & Rule & Clauses\\\midrule
+E5 & 2 & .237 & .773 & .833 & 1.33\\
+E5 & 4 & .195 & .627 & .833 & 3.67\\
+E5 & 6 & .399 & .777 & .891 & 6.00\\
+E5 & 8 & .494 & .873 & .885 & 15.67\\
+E6-R & 6 & .576 & .844 & .941 & 4.60\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!htbp]\centering\includegraphics[width=\columnwidth]{e9_stability.png}\caption{E9-R: component partition agreement (ARI), strict test output agreement, and aligned Boolean truth-table agreement, averaged over within-protocol model pairs.}\label{fig:e9stability}\end{figure}
+Corrected six-prototype models have mean aligned rule agreement 94.1\% but considerably lower component agreement (ARI 0.576). In E5, eight prototypes show higher mean fidelity and purity than six, but the class-1 rules contain 15.67 rather than 6.00 clauses on average, and only 5.67 of eight prototypes are occupied. Larger vocabularies need not yield simpler explanations. These descriptive results depend on the dataset, seeds, existing splits, alignment, and exact DNF convention; different training protocols are not controlled interventions. The raw model-pair statistics, rules, complexity counts, fine sweep and full-graph failure visualizations are available in the repository.

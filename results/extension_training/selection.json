@@ -1,0 +1,9 @@
+{
+  "winner": {
+    "config": "lr2",
+    "policy": "fidelity",
+    "mean_val_fidelity": 0.9700000000000001
+  },
+  "screen_sha256": "fc713c58cf9fd1d67dbc889337bb6ea9533b62ee977aa2fe4992461cd9b5dd23",
+  "criterion": "Mean validation fidelity across screen seeds; tie order baseline, lr2, r1half, lr2_r1half; loss before fidelity. No test evaluation."
+}

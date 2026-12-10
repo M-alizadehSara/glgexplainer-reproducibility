@@ -1,0 +1,44 @@
+\subsection{Generalization to Mutagenicity and HIN (E6)}
+To test whether the BAMultiShapes findings extend beyond a synthetic benchmark, we repeat the reproduction on the two other datasets of the paper: Mutagenicity (molecular graphs; the NO$_2$ group is the known mutagenicity marker) and HIN (ego graphs from a hospital contact network; doctor vs.\ nurse). Unlike E1--E5, this experiment uses the \emph{authors' original code}, run with current library versions through small compatibility patches (removed \texttt{networkx}/\texttt{numpy} functions, a \texttt{torch-scatter} replacement and the PyG~2.0.3 \texttt{NormalizeFeatures} behaviour). For each dataset we evaluate the supplied checkpoint and retrain GLGExplainer with the authors' configuration (early stopping with patience 100; at most 2000 epochs for BAMultiShapes and 500 for Mutagenicity and HIN) using seeds 42--46, on Google Colab (CPU). We set \texttt{log\_models=True}, because with the repository default the model from the last epoch, not the best one, is kept after early stopping. BAMultiShapes is included as a cross-check of the portable implementation. Accuracy evaluates the formulas extracted to mimic the GNN against the true labels, obtained from copies of the authors' readers that differ only in the stored label.
+
+\begin{table}[h]\small\centering
+\caption{Test results with the authors' code. Retrained: mean $\pm$ sample SD over seeds 42--46. Purity of the retrained models is averaged over seeds; the paper reports the run with the best validation fidelity ($\pm$ across clusters).}
+\label{tab:datasets}
+\begin{tabular}{llrrr}\toprule
+Dataset & Source & Fidelity & Accuracy & Purity\\\midrule
+BAMultiShapes & Paper & $.96\pm.03$ & $.96\pm.03$ & $.87$\\
+ & Checkpoint & .98 & .99 & .88\\
+ & Retrained & $.93\pm.04$ & $.94\pm.04$ & $.73\pm.06$\\\midrule
+Mutagenicity & Paper & $.81\pm.01$ & $.79\pm.01$ & $1.00$\\
+ & Checkpoint & .83 & .81 & .93\\
+ & Retrained & $.81\pm.01$ & $.79\pm.01$ & $.98\pm.01$\\\midrule
+HIN & Paper & $.85\pm.02$ & $.85\pm.02$ & $.78$\\
+ & Checkpoint & .84 & .84 & .78\\
+ & Retrained & $.86\pm.03$ & $.84\pm.02$ & $.60\pm.06$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]\centering\includegraphics[width=\columnwidth]{seed_spread.pdf}\caption{Test fidelity and concept purity of each retrained seed, the supplied checkpoint and the paper's selected run.}\label{fig:seeds}\end{figure}
+
+Table~\ref{tab:datasets} shows that \textbf{fidelity and accuracy reproduce on all three datasets}: the retrained means are within 0.03 of the paper on all three datasets, and the checkpoints are within 0.02 of the published values. \textbf{Concept purity reproduces only partially.} On Mutagenicity it is close to the paper (0.96--0.99 for every seed). On HIN, every retrained seed stays between 0.53 and 0.69, below the checkpoint's 0.78, with comparable fidelity (Figure~\ref{fig:seeds}). On BAMultiShapes, purity ranges from 0.66 to 0.81 and no seed reaches the paper's 0.87. In both cases the models mimic the GNN about as well but partition the local explanations into less motif-aligned concepts, which echoes our threshold results (E3): fidelity alone does not certify that the concepts are meaningful.
+
+Four observations qualify the comparison. First, selecting the run with the best validation fidelity, as in the paper, is fragile: the validation sets are small (100, 105 and 73 graphs), validation fidelities of different seeds differ by only one or two graphs, and four of the five Mutagenicity seeds tie at .829. Second, training is not reproducible across environments even with the original code: running the same seeds on our local machine changed individual test fidelities by up to .07 (BAMultiShapes seed 43: .95 vs .88) and changed which run is selected on validation (BAMultiShapes best-validation purity .66 vs .81), while the checkpoint evaluations were identical. This matches the environment dependence we observed for the portable implementation (E4). The means and all conclusions were the same in both environments. Third, Mutagenicity varies little across seeds (test fidelity .80--.83), consistent with a two-concept problem dominated by a single motif, whereas HIN and BAMultiShapes vary more. Fourth, one HIN run and two Mutagenicity runs stopped at the 500-epoch limit rather than through early stopping. In addition, the authors' batch sampler resets the global random seed to 42, so seeds only change the model initialisation, not the order of the training data.
+
+On BAMultiShapes, the original code with the full budget reaches $.93\pm.04$ fidelity, compared with $.882\pm.062$ for the portable implementation with 150 epochs (E4). Seeds are not comparable across the two implementations, and five seeds per setting are few, so we read this as an indication rather than evidence that the shorter budget, and not the portable implementation, explains part of the gap to the paper.
+
+\subsection{Dependence on the local explainer (E7)}
+The paper claims that GLGExplainer works with any local explainer whose output can be mapped to subgraphs, but it only evaluates PGExplainer. Testing another explainer requires the GNN to be explained, which the repository does not provide for BAMultiShapes. We therefore retrained it from the original PGExplainer model code (raw adjacency without self-loops or normalisation, L2-normalised node embeddings, three 20-unit layers, mean pooling). Our GNN agrees with the original predictions on 97.6\%, 98\% and 98\% of the train, validation and test graphs, and it reproduces the original GNN's failure on graphs containing all three motifs. A standard GCN layer, as described in the paper, reaches only about 80\% accuracy. We generated GNNExplainer masks for our GNN (PyTorch Geometric implementation, 200 steps per graph), saved them in the authors' format and trained GLGExplainer with unchanged hyperparameters and seeds 42--46. All E7 runs, including the PGExplainer reference, were made in one local environment, so the PGExplainer row differs slightly from Table~\ref{tab:datasets} (see the environment effect discussed in E6). PyG's PGExplainer collapsed to all-zero masks on our GNN with every setting we tried, so we use the authors' PGExplainer masks, which explain the original GNN, as the reference.
+
+Because the BAMultiShapes background is a Barab\'asi--Albert tree, every edge on a cycle belongs to a motif. We use this to measure the quality of the local explanations directly: precision@10 is the share of the ten highest-weighted edges that lie on a cycle (random choice: .24).
+
+\begin{table}[h]\small\centering
+\caption{GLGExplainer on different local explanations (BAMultiShapes, test split, seeds 42--46).}
+\label{tab:explainers}
+\begin{tabular}{lrrrrr}\toprule
+Local explanations & Prec.@10 & Fidelity & Accuracy & Purity & AND clauses\\\midrule
+PGExplainer (authors) & .64 & $.92\pm.02$ & $.91\pm.02$ & $.70\pm.09$ & 11/41\\
+GNNExplainer (ours) & .33 & $.98\pm.01$ & $.99\pm.01$ & $.73\pm.03$ & 0/28\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:explainers} shows a counter-intuitive result: GNNExplainer locates the motifs much worse than PGExplainer (precision .33 vs .64), yet GLGExplainer built on it reaches \emph{higher} fidelity and accuracy. The reason is structural. After thresholding, GNNExplainer yields exactly one connected subgraph per graph, and about half of these contain two motifs at once. Every graph therefore activates a single concept that already encodes the class, the classification becomes easy, and the extracted formulas reduce to lists of single concepts: none of the 28 clauses requires two concepts to be present together, against 11 of 41 with PGExplainer. The global explanation is faithful but no longer composes elementary concepts, which is GLGExplainer's central idea. Two conclusions follow. First, GLGExplainer is sensitive to the local explainer, not in fidelity but in the kind of explanation it produces. Second, fidelity is not a reliable proxy for the quality of the local explanations, contrary to the direction suggested in the paper's conclusion. A caveat is that the two rows explain different, though 98\%-agreeing, GNNs.

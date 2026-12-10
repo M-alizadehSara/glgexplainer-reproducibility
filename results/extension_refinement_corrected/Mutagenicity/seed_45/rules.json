@@ -1,0 +1,12 @@
+{
+  "exact_truth_table": [
+    "p0 | ~p1",
+    "p1 & ~p0"
+  ],
+  "train_val_extracted": [
+    "(feature0000000000 & feature0000000001) | (feature0000000000 & ~feature0000000001)",
+    "(~feature0000000000 & feature0000000001)"
+  ],
+  "heuristic_error": null,
+  "seconds": 49.95994233500005
+}

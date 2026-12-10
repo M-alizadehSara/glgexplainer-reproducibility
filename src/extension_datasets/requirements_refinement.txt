@@ -1,0 +1,10 @@
+# Use the Colab CPU torch build already installed; record actual version.
+# PyG and torch-explain versions from Ann's Colab environment.
+torch-geometric==2.8.1
+torch-explain==1.5.1
+numpy
+networkx
+sympy
+matplotlib
+scikit-learn
+scipy

@@ -1,0 +1,21 @@
+\subsection{Validation selection and seed distribution (E10)}
+E3, E5 and E6-C compared thresholds and prototype counts on the test split only, and most training estimates use five seeds. E10 replaces these descriptive sweeps with validation selection and enlarges the HIN seed sample. All E10 training runs were executed in one Colab session (PyTorch 2.14.1 CPU build, one thread). Trained weights depend on the software build: with the unchanged default configuration, seed 42 restores epoch 321 here instead of 214 in E6-R. We therefore compare E10 runs only with each other.
+
+\textbf{Threshold selected on validation.} For every frozen E6-R model we choose the mask-threshold multiplier from $\{0.5,0.6,0.75,0.9,1,1.1,1.25,1.5\}$ on the validation split, using either conditional fidelity or CAF, and evaluate the chosen value once on test (Table~\ref{tab:e10thr}).
+\begin{table}[h]\footnotesize\centering
+\caption{E10: test conditional fidelity / CAF (\%) of the five E6-R models when the threshold is fixed or chosen on validation. Mean over seeds; selected multipliers in parentheses.}
+\label{tab:e10thr}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}\toprule
+Dataset & Default (1.0) & Max val.\ fidelity & Max val.\ CAF\\\midrule
+BAMulti. & 90.4 / 90.4 & 98.3 / 45.2 (1.1) & 93.8 / 93.8 (0.75--1)\\
+Mutag. & 80.4 / 18.2 & 88.2 / 14.4 (1.1) & 57.8 / 54.1 (0.6--0.75)\\
+HIN & 85.7 / 46.5 & 87.5 / 27.7 (1.1--1.25) & 78.4 / 72.0 (0.5--0.6)\\\bottomrule
+\end{tabular}
+\end{table}
+Optimizing validation fidelity always selects a stricter threshold and lowers test CAF on all three datasets. Optimizing validation CAF triples the share of faithfully explained Mutagenicity graphs and raises HIN from 46.5\% to 72.0\%, at the cost of conditional fidelity. The tuning criterion, which is rarely reported, therefore decides whether the explainer appears more faithful or explains more graphs. The models were trained at the default threshold; selecting the threshold during training is not explored.
+
+\textbf{HIN purity over 20 seeds.} With the original configuration ($K=4$), seeds 42--61 give test purity $64.2\pm4.6\%$ (range 55.4--72.4\%) and fidelity $87.0\pm2.3\%$ (Fig.~\ref{fig:e10seeds}). No seed reaches the published 78\%; validation fidelity and validation loss both select seed 57 (69.0\%). A second run of all 20 seeds under PyTorch 2.15 gives $62.1\pm7.1\%$, with a single seed at 77.8\%. The published value therefore lies at or beyond the upper end of the $K=4$ seed distribution.
+\begin{figure}[h]\centering\includegraphics[width=.92\columnwidth]{hin_seed_purity.pdf}\caption{E10: HIN test purity of 20 retrained seeds ($K=4$) against the published and checkpoint values.}\label{fig:e10seeds}\end{figure}
+
+\textbf{Prototype count selected on validation.} On seeds 42--46, increasing $K$ from 4 to 6 and 8 raises mean HIN test purity from $64.8\pm3.8\%$ to $68.2\pm6.7\%$ and $79.1\pm5.4\%$, while test fidelity stays between 85.9\% and 87.8\%. Validation fidelity selects $K=8$ (89.0\%), whose mean purity matches the published value; all eight concepts are used. Part of this gain is mechanical, since smaller clusters are purer on average, and rules become longer. The result is nonetheless consistent with $K=4$ being too coarse to recover the published concepts reliably.

@@ -1,0 +1,19 @@
+{
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu",
+  "numpy": "2.3.5",
+  "networkx": "3.6.1",
+  "seconds": 8.44822467400013,
+  "threads": 2,
+  "protocol": "Portable checkpoint audit; Boolean truth-table rules; no test labels used to derive rules.",
+  "seconds_note": "Elapsed time is for final BAMultiShapes command only; HIN and Mutagenicity were run separately with identical environment.",
+  "factors": [
+    1.0,
+    0.5,
+    0.75,
+    0.9,
+    1.1,
+    1.25,
+    1.5
+  ]
+}

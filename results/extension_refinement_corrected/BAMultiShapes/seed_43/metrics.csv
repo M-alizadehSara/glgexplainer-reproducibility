@@ -1,0 +1,4 @@
+seed,epochs_run,best_epoch,best_val_loss,stop_reason,dataset,split,raw_masks,evaluated_graphs,coverage,conditional_len_fidelity,coverage_adjusted_fidelity,exact_rule_accuracy,train_val_rule_fidelity,train_val_rule_accuracy,purity,concepts_used
+43,275,174,0.015240304172039032,early_stopping,BAMultiShapes,TRAIN,800,800,1.0,0.94625,0.94625,0.91125,0.94625,0.91125,0.7277337689222536,6
+43,275,174,0.015240304172039032,early_stopping,BAMultiShapes,VAL,100,100,1.0,0.97,0.97,0.95,0.97,0.95,0.7687908496732027,6
+43,275,174,0.015240304172039032,early_stopping,BAMultiShapes,TEST,100,100,1.0,0.94,0.94,0.95,0.94,0.95,0.7548986486486488,6

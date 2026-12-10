@@ -1,0 +1,12 @@
+{
+  "exact_truth_table": [
+    "(p1 & p5 & ~p4) | (p1 & p7 & ~p4) | (p1 & ~p2 & ~p4) | (p1 & ~p3 & ~p4) | (p1 & p5 & p7 & ~p2) | (p1 & p5 & p7 & ~p3) | (p1 & p5 & ~p2 & ~p3) | (p1 & p7 & ~p2 & ~p3) | (p5 & p6 & ~p2 & ~p4) | (p5 & p7 & ~p0 & ~p4) | (p5 & p7 & ~p2 & ~p3) | (p5 & p7 & ~p2 & ~p4) | (p5 & p7 & ~p3 & ~p4) | (p1 & p5 & p6 & p7 & ~p0) | (p5 & ~p0 & ~p2 & ~p4) | (p5 & ~p0 & ~p3 & ~p4) | (p5 & ~p2 & ~p3 & ~p4) | (p7 & ~p2 & ~p3 & ~p4) | (p1 & p5 & p6 & ~p0 & ~p2)",
+    "(p2 & p4 & ~p1) | (p2 & p4 & ~p5) | (p3 & p4 & ~p1) | (p3 & p4 & ~p5) | (p0 & p2 & p3 & p4) | (p2 & ~p1 & ~p5) | (p3 & ~p1 & ~p5) | (p4 & ~p1 & ~p5) | (p4 & ~p1 & ~p7) | (p4 & ~p5 & ~p7) | (p0 & p2 & p4 & ~p7) | (p0 & p3 & p4 & ~p7) | (p2 & p3 & p4 & ~p6) | (p2 & p3 & p4 & ~p7) | (~p1 & ~p5 & ~p7) | (p2 & p3 & ~p1 & ~p7) | (p2 & p3 & ~p5 & ~p7) | (p2 & p4 & ~p6 & ~p7) | (p3 & p4 & ~p6 & ~p7) | (p2 & ~p5 & ~p6 & ~p7) | (p0 & p2 & p3 & ~p5 & ~p6) | (p0 & p2 & ~p1 & ~p6 & ~p7) | (p0 & p3 & ~p5 & ~p6 & ~p7)"
+  ],
+  "train_val_extracted": [
+    "(~feature0000000000 & ~feature0000000006 & ~feature0000000003 & ~feature0000000002 & feature0000000007 & ~feature0000000005 & ~feature0000000001 & ~feature0000000004) | (~feature0000000000 & ~feature0000000006 & ~feature0000000003 & ~feature0000000002 & ~feature0000000007 & ~feature0000000005 & feature0000000001 & ~feature0000000004) | (~feature0000000000 & ~feature0000000006 & ~feature0000000003 & ~feature0000000002 & ~feature0000000007 & feature0000000005 & ~feature0000000001 & ~feature0000000004)",
+    "(~feature0000000006 & ~feature0000000000 & ~feature0000000007 & ~feature0000000003 & ~feature0000000002 & ~feature0000000001 & ~feature0000000005 & feature0000000004) | (~feature0000000006 & feature0000000000 & ~feature0000000007 & ~feature0000000003 & ~feature0000000002 & ~feature0000000001 & ~feature0000000005 & ~feature0000000004) | (~feature0000000006 & ~feature0000000000 & ~feature0000000007 & ~feature0000000003 & feature0000000002 & ~feature0000000001 & ~feature0000000005 & ~feature0000000004) | (~feature0000000006 & ~feature0000000000 & ~feature0000000007 & feature0000000003 & ~feature0000000002 & ~feature0000000001 & ~feature0000000005 & ~feature0000000004) | (feature0000000006 & ~feature0000000000 & ~feature0000000007 & ~feature0000000003 & ~feature0000000002 & ~feature0000000001 & ~feature0000000005 & ~feature0000000004)"
+  ],
+  "heuristic_error": null,
+  "seconds": 37.007148058999974
+}

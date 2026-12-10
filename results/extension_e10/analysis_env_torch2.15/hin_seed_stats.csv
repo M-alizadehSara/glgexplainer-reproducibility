@@ -1,0 +1,2 @@
+n_seeds,purity_mean,purity_sd,purity_min,purity_max,purity_median,n_ge_paper,selected_by_val_fidelity_seed,selected_by_val_fidelity_purity,selected_by_min_val_loss_seed,selected_by_min_val_loss_purity,fidelity_mean,fidelity_sd
+20,0.6207963870963363,0.07120601593352031,0.5064619164619165,0.7775537634408601,0.6180243757166101,0,51,0.6402135854341736,49,0.7513786764705882,0.8708695652173912,0.018983207132083877

@@ -1,0 +1,57 @@
+{
+  "PGExplainer (authors, original f)": {
+    "precision_at_10": 0.644,
+    "random_baseline": 0.24388546722745472,
+    "graphs_with_constant_mask": 0,
+    "n_graphs": 100,
+    "graphs_kept_train": 800,
+    "explanations_train": 970,
+    "explanations_per_graph": 1.21,
+    "label_share_train": {
+      "house": 0.125,
+      "grid": 0.167,
+      "wheel": 0.162,
+      "ba": 0.259,
+      "house+grid": 0.08,
+      "house+wheel": 0.105,
+      "wheel+grid": 0.075,
+      "all": 0.027
+    },
+    "graphs_kept": {
+      "TRAIN": 800,
+      "VAL": 100,
+      "TEST": 100
+    }
+  },
+  "PGExplainer (ours, our f)": {
+    "precision_at_10": 0.07200000000000001,
+    "random_baseline": 0.24388546722745472,
+    "graphs_with_constant_mask": 100,
+    "n_graphs": 100,
+    "note": "all masks are constant (collapsed explainer): no informative local explanations, GLGExplainer not trained"
+  },
+  "GNNExplainer (ours, our f)": {
+    "precision_at_10": 0.325,
+    "random_baseline": 0.24388546722745472,
+    "graphs_with_constant_mask": 0,
+    "n_graphs": 100,
+    "graphs_kept_train": 800,
+    "explanations_train": 800,
+    "explanations_per_graph": 1.0,
+    "label_share_train": {
+      "house": 0.046,
+      "grid": 0.052,
+      "wheel": 0.056,
+      "ba": 0.305,
+      "house+grid": 0.155,
+      "house+wheel": 0.169,
+      "wheel+grid": 0.17,
+      "all": 0.046
+    },
+    "graphs_kept": {
+      "TRAIN": 800,
+      "VAL": 100,
+      "TEST": 100
+    }
+  }
+}

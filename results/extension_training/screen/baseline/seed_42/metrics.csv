@@ -1,0 +1,3 @@
+config,policy,seed,stage,selected_epoch,selected_val_loss,selected_val_fidelity,epochs_run,stop_reason,training_seconds,dataset,split,raw_masks,evaluated_graphs,coverage,conditional_len_fidelity,coverage_adjusted_fidelity,exact_rule_accuracy,purity,concepts_used
+baseline,loss,42,screen,250,0.010712383314967155,0.9399999976158142,351,early_stopping,110.66043801900003,BAMultiShapes,VAL,100,100,1.0,0.94,0.94,0.9,0.7009489693313222,6
+baseline,fidelity,42,screen,293,0.011593779549002647,0.9800000190734863,351,early_stopping,110.66043801900003,BAMultiShapes,VAL,100,100,1.0,0.98,0.98,0.96,0.7162114845938374,6

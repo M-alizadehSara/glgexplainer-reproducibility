@@ -1,0 +1,77 @@
+{
+  "python": "3.13.18",
+  "torch": "2.14.1+cpu",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "threads": 2,
+  "device": "cpu",
+  "versions": {
+    "torch-geometric": "2.8.1",
+    "torch-explain": "1.5.1",
+    "numpy": "2.4.6",
+    "networkx": "3.7",
+    "scikit-learn": "1.6.1",
+    "sympy": "1.14.0"
+  },
+  "config": {
+    "len_lr": 0.0005,
+    "proto_lr": 0.001,
+    "le_emb_lr": 0.001,
+    "coeff_divloss": 0.0,
+    "coeff_pdist": 0.0,
+    "coeff_gae": 0.0,
+    "coeff_r1": 0.09,
+    "coeff_r2": 0.00099,
+    "coeff_ce": 0.0,
+    "coeff_de": 0.0,
+    "coeff_logic_loss": 0.0,
+    "focal_gamma": 2,
+    "focal_alpha": -1,
+    "ts": 1,
+    "te": 1,
+    "focal_loss": true,
+    "debug_prototypes": false,
+    "num_prototypes": 6,
+    "dim_prototypes": 10,
+    "num_le_features": 5,
+    "embedder_backbone": "GIN",
+    "embedder_num_layers": 2,
+    "activation": "leaky",
+    "assign_func": "discrete",
+    "LEN_temperature": 1,
+    "remove_attention": true,
+    "log_images": false,
+    "log_models": true,
+    "log_wandb": false,
+    "num_epochs": 2000
+  },
+  "screen_seeds": [
+    42,
+    43,
+    44
+  ],
+  "confirm_seeds": [
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "variants": {
+    "baseline": [
+      1.0,
+      1.0
+    ],
+    "lr2": [
+      2.0,
+      1.0
+    ],
+    "r1half": [
+      1.0,
+      0.5
+    ],
+    "lr2_r1half": [
+      2.0,
+      0.5
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+\subsection{BAMultiShapes interpretability}
+
+\paragraph{Learned concepts.}
+We examined all 120 retained test components assigned to the six prototypes of the supplied BAMultiShapes checkpoint. Figure~\ref{fig:interp-prototypes} shows up to four of the closest assigned components for each prototype. We compared motif counts across all assigned components. The only detected motif was a wheel in all 18 components assigned to \(P_1\), a house in all 14 assigned to \(P_4\), and a grid in all 17 assigned to \(P_3\) and all four assigned to \(P_5\). The displayed \(P_3\) examples show grids with short attached paths, while the four \(P_5\) components are plain grids. All 31 components in \(P_2\) contained two motifs, spanning all three possible pairs. In \(P_0\), 33 of 36 components had no complete detected motif and the remaining three contained a house.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth,height=.38\textheight,keepaspectratio]{figures/prototype_examples.png}
+  \caption{Up to four of the closest assigned test components for each BAMultiShapes prototype. The number beside each row gives the total number of assigned test components.}
+  \label{fig:interp-prototypes}
+\end{figure}
+
+\paragraph{Interpretation of the learned rules.}
+The exact Boolean rule for the BAMultiShapes checkpoint predicts class~1 when \(P_2\) is present or when at least two of \(P_1, P_3, P_4,\) and \(P_5\) are present. Class~0 fires when \(P_2\) is absent and at most one of those four groups is present. For example, class~1 can fire from a single component containing two motifs (\(P_2\)) or from separate wheel and house components (\(P_1\) and \(P_4\)). The dataset assigns class~1 to graphs with exactly two distinct motif types. The learned rule can also fire when both grid groups (\(P_3\) and \(P_5\)) are present. This clause shows how a single motif type can contribute two distinct learned concepts. The presence of \(P_0\) does not affect either rule.
+
+\paragraph{Fine-grained threshold sensitivity.}
+PGExplainer assigns an importance score to each edge. The cutoff is the score an edge must exceed to be kept. A multiplier of 1.00 uses each graph's usual cutoff. For example, multiplying a cutoff of 0.60 by 1.05 raises it to 0.63, so an edge scored 0.62 is removed. If the remaining edges form no usable component, the graph is excluded from the fidelity calculation. Coverage measures the share of all test graphs with a usable component, while conditional fidelity measures agreement with the original classifier among those graphs. With the BAMultiShapes checkpoint fixed, we varied the multiplier applied to each graph's default edge cutoff from \(0.75\) to \(1.50\) in increments of \(0.05\), as shown in Figure~\ref{fig:interp-cutoff}. All 100 test graphs retained a usable explanation at the tested multipliers up to and including \(1.00\), with conditional fidelity ranging from \(96\%\) to \(99\%\). At the default multiplier, the explainer agreed with the original classifier on 98 graphs. Increasing the multiplier to \(1.05\) reduced coverage to \(46\%\), while conditional fidelity reached \(100\%\). Coverage-adjusted fidelity therefore fell from \(98\%\) to \(46\%\). The finer sweep shows that the sharp loss of coverage was already visible at the first tested increment above the default.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/cutoff_sweep.png}
+  \caption{Coverage and conditional fidelity across 16 edge-cutoff multipliers on the BAMultiShapes test split. The dashed line marks the default multiplier of 1.00.}
+  \label{fig:interp-cutoff}
+\end{figure}
+
+\paragraph{Disagreement cases.}
+At the default cutoff, GLGExplainer disagreed with the original classifier on two of the 100 BAMultiShapes test graphs. In both cases, the original classifier predicted class~1 and the explainer predicted class~0 because only one of its learned groups was present. In the first graph, the dataset label was class~1, but the only retained component was assigned to the wheel group \(P_1\), shown on the left in Figure~\ref{fig:interp-disagreements}. The retained explanation provided evidence for one motif, leaving the second motif unaccounted for. In the second graph, the only retained component was assigned to the grid group \(P_3\), shown on the right, and the explainer's class~0 prediction matched the dataset label. This second case counts as a fidelity disagreement because fidelity is measured against the original classifier.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.47\columnwidth]{figures/disagreement_1.png}
+  \hfill
+  \includegraphics[width=.47\columnwidth]{figures/disagreement_2.png}
+  \caption{Retained components for the two test graphs where GLGExplainer disagreed with the original classifier at the default cutoff. Left: wheel group \(P_1\), dataset class~1. Right: grid group \(P_3\), dataset class~0.}
+  \label{fig:interp-disagreements}
+\end{figure}

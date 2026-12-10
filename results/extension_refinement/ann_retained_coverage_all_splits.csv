@@ -1,0 +1,10 @@
+dataset,split,raw_masks,ann_retained_graphs,ann_components,retained_mask_coverage,provenance
+BAMultiShapes,TRAIN,800,800,970,1.0,Ann config_used.json and independently counted raw mask files
+BAMultiShapes,VAL,100,100,115,1.0,Ann config_used.json and independently counted raw mask files
+BAMultiShapes,TEST,100,100,120,1.0,Ann config_used.json and independently counted raw mask files
+Mutagenicity,TRAIN,3469,797,1126,0.2297492072643413,Ann config_used.json and independently counted raw mask files
+Mutagenicity,VAL,434,105,155,0.24193548387096775,Ann config_used.json and independently counted raw mask files
+Mutagenicity,TEST,434,98,139,0.22580645161290322,Ann config_used.json and independently counted raw mask files
+HIN,TRAIN,1408,750,750,0.5326704545454546,Ann config_used.json and independently counted raw mask files
+HIN,VAL,140,73,73,0.5214285714285715,Ann config_used.json and independently counted raw mask files
+HIN,TEST,212,115,115,0.5424528301886793,Ann config_used.json and independently counted raw mask files

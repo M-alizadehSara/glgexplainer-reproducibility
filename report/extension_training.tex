@@ -1,0 +1,15 @@
+\subsection{Training convergence and model selection (E8)}
+An audit of the 15 E6-R training histories finds that all five BAMultiShapes runs stop before the 2,000-epoch budget. On this dataset, the mean validation fidelity at the minimum-loss epoch is 94.8\%, compared with a retrospective peak of 96.6\%; three of five runs show a higher peak. Historical peak weights are unavailable, so this comparison cannot establish test improvement. We therefore conduct a prospective $2\times2$ screen of LEN learning rate (0.0005 or 0.001) and prototype regularization $R_1$ coefficient (0.09 or 0.045), preserving the E6-R architecture, other hyperparameters and validation-loss early stopping. Each trajectory saves both the minimum-loss and maximum-fidelity validation checkpoints (ties in fidelity resolved by lower loss, then earlier epoch). Across seeds 42--44, the eight configuration/policy pairs are ranked by mean validation fidelity only. The doubled learning rate with unchanged $R_1$ and fidelity-based selection reaches 97.0\% validation fidelity and wins the predefined tie with the combined intervention. We lock this choice before evaluating baseline and selected hyperparameters on fresh training seeds 47--51 using the original graph splits.
+\begin{table}[h]\small\centering
+\caption{E8 confirmation test results: mean $\pm$ sample SD across seeds 47--51, in proportions. L = minimum validation loss; F = maximum validation fidelity. All runs retain 100\% test graph coverage.}
+\label{tab:e8confirm}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}\toprule
+Config. & Policy & Fidelity & Accuracy & Purity\\\midrule
+Baseline & L & $.946\pm.045$ & $.948\pm.054$ & $.804\pm.069$\\
+Baseline & F & $.946\pm.045$ & $.948\pm.054$ & $.814\pm.068$\\
+Higher LR & L & $.942\pm.042$ & $.948\pm.051$ & $.738\pm.019$\\
+Higher LR & F & $.924\pm.056$ & $.930\pm.061$ & $.765\pm.027$\\\bottomrule
+\end{tabular}
+\end{table}
+The locked selection does not improve test fidelity (Table~\ref{tab:e8confirm}): its paired mean change relative to baseline/L is $-2.20$ percentage points (sample SD 3.49), with three ties and two decreases. Accuracy and concept purity fall by 1.80 and 3.89 points, respectively. Fidelity-based checkpoint selection leaves baseline test fidelity unchanged and reduces higher-LR mean fidelity by 1.80 points relative to loss-based selection. However, the doubled learning rate reduces mean training time from 118.96 to 99.35 seconds (16.49\%) and mean executed epochs from 376.6 to 312.6. All 22 trajectories stop early. These results illustrate that a validation improvement need not transfer across training seeds and may trade explanation quality for computational efficiency. We retain the locked result without selecting again on test performance. The small number of seeds, single dataset and reused test graph split limit generalization. All histories, 44 selected checkpoint files, selection lock and metric records are archived in the repository.

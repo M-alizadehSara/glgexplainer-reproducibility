@@ -1,0 +1,12 @@
+{
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "torch": "2.14.1+cpu",
+  "torch_geometric": "2.8.1",
+  "numpy": "2.4.6",
+  "networkx": "3.7",
+  "torch_explain": "1.5.1",
+  "threads": 2,
+  "elapsed_seconds": 1609.7,
+  "note": "Authors' original code with compatibility patches (src/extension_datasets/compat.py). Seeds affect model initialisation only: the authors' GroupBatchSampler resets the global RNG to 42."
+}

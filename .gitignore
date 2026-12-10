@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Project/
+Project.zip
+upstream/
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+
+# Local input archive and experiment repeats
+gnn_logic_global_expl-master.zip
+gnn_logic_global_expl-master/

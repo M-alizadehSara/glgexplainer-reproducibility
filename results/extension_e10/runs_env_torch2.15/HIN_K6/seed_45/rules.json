@@ -1,0 +1,12 @@
+{
+  "exact_truth_table": [
+    "(p3 & p4 & ~p1) | (p3 & ~p0 & ~p1) | (p4 & ~p0 & ~p1) | (p4 & ~p1 & ~p5) | (p2 & p3 & p4 & ~p0) | (p2 & p3 & p4 & ~p5) | (~p0 & ~p1 & ~p5) | (p2 & p3 & ~p1 & ~p5) | (p2 & p4 & ~p0 & ~p5) | (p3 & p4 & ~p0 & ~p5)",
+    "(p0 & p1 & p5) | (p0 & p1 & ~p2) | (p0 & p1 & ~p3) | (p0 & p1 & ~p4) | (p0 & p5 & ~p3) | (p0 & p5 & ~p4) | (p1 & p5 & ~p3) | (p1 & p5 & ~p4) | (p0 & ~p2 & ~p4) | (p0 & ~p3 & ~p4) | (p1 & ~p2 & ~p3) | (p1 & ~p2 & ~p4) | (p1 & ~p3 & ~p4) | (p5 & ~p3 & ~p4) | (~p2 & ~p3 & ~p4)"
+  ],
+  "train_val_extracted": [
+    "(feature0000000002 & ~feature0000000005 & ~feature0000000003 & ~feature0000000000 & ~feature0000000004 & ~feature0000000001) | (~feature0000000002 & ~feature0000000005 & ~feature0000000003 & ~feature0000000000 & feature0000000004 & ~feature0000000001) | (~feature0000000002 & ~feature0000000005 & feature0000000003 & ~feature0000000000 & ~feature0000000004 & ~feature0000000001)",
+    "(~feature0000000005 & ~feature0000000002 & ~feature0000000003 & feature0000000000 & ~feature0000000004 & ~feature0000000001) | (~feature0000000005 & ~feature0000000002 & ~feature0000000003 & ~feature0000000000 & ~feature0000000004 & feature0000000001) | (feature0000000005 & ~feature0000000002 & ~feature0000000003 & ~feature0000000000 & ~feature0000000004 & ~feature0000000001)"
+  ],
+  "heuristic_error": null,
+  "seconds": 38.97783341999997
+}

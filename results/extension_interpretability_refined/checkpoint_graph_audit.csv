@@ -1,0 +1,101 @@
+graph_id,mask,gt,gnn,fired,present,full_detected_motifs,retained_detected_motifs,retained_components,faithful
+503,1_503.pkl,1,1,[1],"[3, 4]",House + grid,Grid; House,2,True
+512,1_512.pkl,1,1,[1],"[3, 4]",House + grid,Grid; House,2,True
+518,1_518.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+532,1_532.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+534,1_534.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+536,1_536.pkl,1,1,[1],"[1, 3]",Wheel + grid,Grid; Wheel,2,True
+543,1_543.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+589,1_589.pkl,1,1,[1],[2],House + grid,House + grid,1,True
+592,1_592.pkl,1,1,[0],[1],House + wheel,Wheel,1,False
+598,1_598.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+613,1_613.pkl,1,1,[1],[2],House + grid,House + grid,1,True
+614,1_614.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+646,1_646.pkl,1,1,[1],"[3, 4]",House + grid,House; Grid,2,True
+650,1_650.pkl,1,1,[1],"[3, 4]",House + grid,Grid; House,2,True
+659,1_659.pkl,1,1,[1],"[1, 3]",Wheel + grid,Grid; Wheel,2,True
+686,1_686.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+691,1_691.pkl,1,1,[1],"[4, 5]",House + grid,House; Grid,2,True
+695,1_695.pkl,1,1,[1],[2],House + grid,House + grid,1,True
+716,1_716.pkl,1,1,[1],[2],House + grid,House + grid,1,True
+723,1_723.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+726,1_726.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+741,1_741.pkl,1,1,[1],"[1, 3]",Wheel + grid,Wheel; Grid,2,True
+746,1_746.pkl,1,1,[1],"[4, 5]",House + grid,House; Grid,2,True
+763,1_763.pkl,1,1,[1],[2],House + grid,House + grid,1,True
+772,1_772.pkl,1,1,[1],"[1, 3]",Wheel + grid,Wheel; Grid,2,True
+784,1_784.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+822,1_822.pkl,1,1,[1],"[3, 4]",House + grid,Grid; House,2,True
+836,1_836.pkl,1,1,[1],"[1, 3]",Wheel + grid,Grid; Wheel,2,True
+839,1_839.pkl,1,1,[1],[2],House + grid,House + grid,1,True
+860,1_860.pkl,1,1,[1],"[1, 3]",Wheel + grid,Grid; Wheel,2,True
+868,1_868.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+875,1_875.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+879,1_879.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+883,1_883.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+885,1_885.pkl,1,1,[1],[2],House + grid,House + grid,1,True
+893,1_893.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+896,1_896.pkl,1,1,[1],"[1, 4]",House + wheel,Wheel; House,2,True
+907,1_907.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+909,1_909.pkl,1,1,[1],[2],House + grid,House + grid,1,True
+912,1_912.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+916,1_916.pkl,1,1,[1],"[1, 5]",Wheel + grid,Wheel; Grid,2,True
+917,1_917.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+926,1_926.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+936,1_936.pkl,1,1,[1],"[4, 5]",House + grid,House; Grid,2,True
+941,1_941.pkl,1,1,[1],[2],Wheel + grid,Wheel + grid,1,True
+947,1_947.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+962,1_962.pkl,1,1,[1],[2],House + grid,House + grid,1,True
+974,1_974.pkl,1,1,[1],"[1, 3]",Wheel + grid,Grid; Wheel,2,True
+975,1_975.pkl,1,1,[1],"[1, 4]",House + wheel,Wheel; House,2,True
+982,1_982.pkl,1,1,[1],[2],House + wheel,House + wheel,1,True
+1,0_1.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+149,0_149.pkl,0,0,[0],[1],Wheel,Wheel,1,True
+151,0_151.pkl,0,0,[0],[0],No full motif,No full motif; No full motif,2,True
+174,0_174.pkl,0,0,[0],[4],House,House,1,True
+188,0_188.pkl,0,0,[0],[1],Wheel,Wheel,1,True
+212,0_212.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+217,0_217.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+241,0_241.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+251,0_251.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+263,0_263.pkl,0,0,[0],[3],Grid,Grid,1,True
+270,0_270.pkl,0,0,[0],[0],House,House,1,True
+273,0_273.pkl,0,0,[0],[4],House,House,1,True
+303,0_303.pkl,0,0,[0],[1],Wheel,Wheel,1,True
+309,0_309.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+313,0_313.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+319,0_319.pkl,0,0,[0],[3],Grid,Grid,1,True
+328,0_328.pkl,0,0,[0],[0],No full motif,No full motif; No full motif,2,True
+330,0_330.pkl,0,0,[0],[3],Grid,Grid,1,True
+343,0_343.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+345,0_345.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+348,0_348.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+363,0_363.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+366,0_366.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+372,0_372.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+387,0_387.pkl,0,0,[0],[1],Wheel,Wheel,1,True
+401,0_401.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+413,0_413.pkl,0,0,[0],[4],House,House,1,True
+419,0_419.pkl,0,0,[0],[1],Wheel,Wheel,1,True
+441,0_441.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+459,0_459.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+466,0_466.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+473,0_473.pkl,0,0,[0],[4],House,House,1,True
+48,0_48.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+480,0_480.pkl,0,0,[0],[1],Wheel,Wheel,1,True
+482,0_482.pkl,0,0,[0],[0],House,House,1,True
+486,0_486.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+488,0_488.pkl,0,0,[0],[1],Wheel,Wheel,1,True
+49,0_49.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+492,0_492.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+496,0_496.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+499,0_499.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+50,0_50.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+53,0_53.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+54,0_54.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+80,0_80.pkl,0,0,[0],[0],House,House,1,True
+87,0_87.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+88,0_88.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+91,0_91.pkl,0,0,[0],[0],No full motif,No full motif,1,True
+99,0_99.pkl,0,0,[0],[3],Grid,Grid,1,True
+350,1_350.pkl,0,1,[0],[3],Grid,Grid,1,False

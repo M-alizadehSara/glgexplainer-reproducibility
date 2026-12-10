@@ -1,0 +1,15 @@
+{
+  "seconds": 48.781034933,
+  "torch": "2.15.0+cu132",
+  "grid": [
+    0.5,
+    0.6,
+    0.75,
+    0.9,
+    1.0,
+    1.1,
+    1.25,
+    1.5
+  ],
+  "protocol": "Frozen models; multiplier selected on VAL (fidelity vs CAF), evaluated once on TEST."
+}

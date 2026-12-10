@@ -1,0 +1,135 @@
+{
+  "models": [
+    {
+      "family": "checkpoint",
+      "k": 6,
+      "seed": "supplied",
+      "sha256": "df7c54b92f7275ffb7eca1aaabb1b637678b3ad4116a8961be9916966aa7ab7d",
+      "file": "BAMultiShapes.pt"
+    },
+    {
+      "family": "corrected",
+      "k": 6,
+      "seed": 42,
+      "sha256": "e1e2147586eaf0a2789fbfcc0bd10681147cb66acf5806087f96281dd09f13cf",
+      "file": "best.pt"
+    },
+    {
+      "family": "corrected",
+      "k": 6,
+      "seed": 43,
+      "sha256": "9449ad21e8720fb6265c411066aef532b41bf84280ba4e47662a9a5ef923403f",
+      "file": "best.pt"
+    },
+    {
+      "family": "corrected",
+      "k": 6,
+      "seed": 44,
+      "sha256": "0e7d896ad7bd9861f18017ea00970d697961f762ec586c615d6328841acab606",
+      "file": "best.pt"
+    },
+    {
+      "family": "corrected",
+      "k": 6,
+      "seed": 45,
+      "sha256": "15a1eeb856109ffe1dc81b99224f2de1bf9ce95af7ad2aef00dcc94cfda3c79a",
+      "file": "best.pt"
+    },
+    {
+      "family": "corrected",
+      "k": 6,
+      "seed": 46,
+      "sha256": "77a94b6e8c2e22fbad279a84e94d46916b77c5a1681a86c99a88c57f679665b3",
+      "file": "best.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 2,
+      "seed": 42,
+      "sha256": "7426ddabbd758ffe4f0a8e4345fff2c95fa5a8d7f6571d16cc04922a70f088a5",
+      "file": "train_k2_seed42.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 2,
+      "seed": 43,
+      "sha256": "f69e07cb56b4d911fc0c83966901d7388f5b2d03c84deb717fff7d58da805fcd",
+      "file": "train_k2_seed43.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 2,
+      "seed": 44,
+      "sha256": "fe62316d774fa5e3aba5f09875d7f32467a23868f561c597c2d3ba0b796f50b6",
+      "file": "train_k2_seed44.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 4,
+      "seed": 42,
+      "sha256": "ec505b429e135912dcd7708f642d6518bf1cb9d4f10d35e0053b49a57b2a470f",
+      "file": "train_k4_seed42.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 4,
+      "seed": 43,
+      "sha256": "9b5520f418a1796744c33d49f90871ae1ee37eeba1bb2883dc736c0ebc22dce6",
+      "file": "train_k4_seed43.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 4,
+      "seed": 44,
+      "sha256": "4070cacacc1675e64c52c930188607e65261906b202999d0c52f6811ad2fbf25",
+      "file": "train_k4_seed44.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 6,
+      "seed": 42,
+      "sha256": "f10a911d34408591bb32b9ded7b1ad75a8ad9d4caf4198c902dc9e0fe3cb461c",
+      "file": "train_k6_seed42.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 6,
+      "seed": 43,
+      "sha256": "25b20d8fb6ec1494a3d0d5521e1fa036f5a56e9213a756f25fa0c737a28a4e09",
+      "file": "train_k6_seed43.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 6,
+      "seed": 44,
+      "sha256": "7b2be9a3bffb7dda47df71e50ab27b1bcc5eb5a40d072c44620de9e2bbc60ee3",
+      "file": "train_k6_seed44.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 8,
+      "seed": 42,
+      "sha256": "c73ae6884ee9ed9b736387c8d8a177683b619a0cfbeaaac0adc25502535b1587",
+      "file": "train_k8_seed42.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 8,
+      "seed": 43,
+      "sha256": "1119e1392a913499931bfe8d7129d1cf48524d35cf2f116f289a4bf254b6e656",
+      "file": "train_k8_seed43.pt"
+    },
+    {
+      "family": "ablation",
+      "k": 8,
+      "seed": 44,
+      "sha256": "1ebb7669c9c31a09447df2bab37f8cefcb2bb7540293423b557854362e6c5e2f",
+      "file": "train_k8_seed44.pt"
+    }
+  ],
+  "python": "3.13.18",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.3.5",
+  "networkx": "3.6.1",
+  "alignment": "Hungarian on TRAIN components only; ARI permutation invariant; truth-table agreement includes unobserved patterns; descriptive pairs not independent samples."
+}

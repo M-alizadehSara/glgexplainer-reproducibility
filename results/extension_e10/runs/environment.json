@@ -1,0 +1,15 @@
+{
+  "python": "3.13.18",
+  "torch": "2.14.1+cpu",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "threads": 1,
+  "versions": {
+    "torch-geometric": "2.8.1",
+    "torch-explain": "1.5.1",
+    "numpy": "2.4.6",
+    "networkx": "3.7",
+    "scikit-learn": "1.6.1",
+    "sympy": "1.14.0"
+  },
+  "protocol": "Corrected grouped batches, seed order, explicit best-loss restore, no periodic formula inspection. Separate from E6."
+}

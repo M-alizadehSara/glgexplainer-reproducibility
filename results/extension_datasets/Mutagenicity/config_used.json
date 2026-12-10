@@ -1,0 +1,59 @@
+{
+  "hyperparameters": {
+    "len_lr": 0.0005,
+    "proto_lr": 0.001,
+    "le_emb_lr": 0.001,
+    "coeff_divloss": 0.0,
+    "coeff_pdist": 0.0,
+    "coeff_gae": 0.0,
+    "coeff_r1": 0.09,
+    "coeff_r2": 0.00099,
+    "coeff_ce": 0.0,
+    "coeff_de": 0.0,
+    "coeff_logic_loss": 0.0,
+    "focal_gamma": 2,
+    "focal_alpha": -1,
+    "ts": 1,
+    "te": 1,
+    "focal_loss": true,
+    "debug_prototypes": false,
+    "num_prototypes": 2,
+    "dim_prototypes": 10,
+    "num_le_features": 14,
+    "embedder_backbone": "GIN",
+    "embedder_num_layers": 2,
+    "activation": "leaky",
+    "assign_func": "discrete",
+    "LEN_temperature": 1,
+    "remove_attention": true,
+    "manual_cut": 0.37731856,
+    "log_images": false,
+    "log_models": true,
+    "log_wandb": false,
+    "num_epochs": 500
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "data": {
+    "TRAIN": {
+      "n_explanations": 1126,
+      "n_graphs": 797,
+      "gnn_accuracy": 0.9058971141781681
+    },
+    "VAL": {
+      "n_explanations": 155,
+      "n_graphs": 105,
+      "gnn_accuracy": 0.8952380952380953
+    },
+    "TEST": {
+      "n_explanations": 139,
+      "n_graphs": 98,
+      "gnn_accuracy": 0.8571428571428571
+    }
+  }
+}

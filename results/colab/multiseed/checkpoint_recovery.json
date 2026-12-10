@@ -1,0 +1,49 @@
+{
+  "source": "Original GLG_results.zip, multiseed/ (verbatim)",
+  "replay_environment": {
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5"
+  },
+  "models": [
+    {
+      "seed": 42,
+      "checkpoint": "train_k6_seed42.pt",
+      "sha256": "2edb73429c101d1a0afb8d5ac9d29755f22d13ef947f06437b0d181c025b9433",
+      "fidelity": 0.98,
+      "accuracy": 0.99,
+      "purity": 0.7762919896640827
+    },
+    {
+      "seed": 43,
+      "checkpoint": "train_k6_seed43.pt",
+      "sha256": "5b7d38d4b5cbc7ef1f17f2e0d9db673ebf15fc345bc79294c06b5d5094cb416a",
+      "fidelity": 0.82,
+      "accuracy": 0.81,
+      "purity": 0.6546717171717172
+    },
+    {
+      "seed": 44,
+      "checkpoint": "train_k6_seed44.pt",
+      "sha256": "7b2be9a3bffb7dda47df71e50ab27b1bcc5eb5a40d072c44620de9e2bbc60ee3",
+      "fidelity": 0.86,
+      "accuracy": 0.85,
+      "purity": 0.7504255319148936
+    },
+    {
+      "seed": 45,
+      "checkpoint": "train_k6_seed45.pt",
+      "sha256": "d74d32c3fb9aafccf3965a25ada131145a252ee2118cee3c3b6525d350f90575",
+      "fidelity": 0.85,
+      "accuracy": 0.84,
+      "purity": 0.7247179149353062
+    },
+    {
+      "seed": 46,
+      "checkpoint": "train_k6_seed46.pt",
+      "sha256": "dceae0ea2ecb1c8691e5181c0ef124c9936defdbe8848707dfea39a3121d7f3b",
+      "fidelity": 0.9,
+      "accuracy": 0.89,
+      "purity": 0.6082961603613778
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "pg_config": {
+    "epochs": 5,
+    "lr": 0.007,
+    "edge_size": 0.0005,
+    "edge_ent": 0.0
+  },
+  "gnnexplainer_config": {
+    "epochs": 200,
+    "lr": 0.01
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "our_f": {
+    "TRAIN": {
+      "accuracy": 0.936,
+      "agreement_with_original_f": 0.976
+    },
+    "VAL": {
+      "accuracy": 0.94,
+      "agreement_with_original_f": 0.98
+    },
+    "TEST": {
+      "accuracy": 0.99,
+      "agreement_with_original_f": 0.98
+    }
+  },
+  "gnnexplainer_seconds_per_graph": 0.4,
+  "pgexplainer_note": "PyG's PGExplainer collapsed to all-zero masks on our f with the authors' coefficients and with PyG defaults (lr 0.003/0.01, 20-30 epochs, temp [1,1] and [5,2]); the training loss stayed constant (~4.15). An all-zero mask keeps f's prediction for one class, a degenerate optimum. Not pursued further.",
+  "and_clauses_in_test_formulas": {
+    "PGExplainer (authors, original f)": {
+      "and_clauses": 11,
+      "clauses": 41
+    },
+    "GNNExplainer (ours, our f)": {
+      "and_clauses": 0,
+      "clauses": 28
+    }
+  }
+}
